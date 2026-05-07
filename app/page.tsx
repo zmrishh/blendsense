@@ -1,19 +1,31 @@
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next";
+import { Hero } from "@/components/landing/hero";
+import { SocialProof } from "@/components/landing/social-proof";
+import { Features } from "@/components/landing/features";
+import { HeatmapDemo } from "@/components/landing/heatmap-demo";
+import { LightingSection } from "@/components/landing/lighting-section";
+import { CreatorSection } from "@/components/landing/creator-section";
+import { Testimonials } from "@/components/landing/testimonials";
+import { PricingPreview } from "@/components/landing/pricing-preview";
+import { APP_NAME, APP_DESCRIPTION, APP_URL } from "@/lib/constants";
 
-export default function Page() {
+export const metadata: Metadata = {
+  title: `${APP_NAME} — Professional AI Makeup Analysis`,
+  description: APP_DESCRIPTION,
+  alternates: { canonical: APP_URL },
+};
+
+export default function LandingPage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+    <>
+      <Hero />
+      <SocialProof />
+      <Features />
+      <HeatmapDemo />
+      <LightingSection />
+      <CreatorSection />
+      <Testimonials />
+      <PricingPreview />
+    </>
+  );
 }

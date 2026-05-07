@@ -28,9 +28,15 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# env files
+# env files (never commit secrets)
+.env.local
 .env*.local
+.env.production
+.env.production.local
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# clerk configuration (can include secrets)
+/.clerk/
